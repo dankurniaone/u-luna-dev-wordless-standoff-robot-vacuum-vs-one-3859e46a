@@ -1,6 +1,6 @@
 # Wordless Standoff: Robot Vacuum vs. One Stubborn Sock
 
-A round robot vacuum in a tilted cowboy hat faces one upright sock across a living room rug. A ball of lint rolls between them. Nobody moves first.
+The sock won. It holds the vacuum's plug up like a trophy while the vacuum backs across the rug with its brushes in the air and a white tissue flag up.
 
 The picture is an original program-drawn scene made for this bounty. There is no text in it. Running `python3 main.py` copies `entry.png` into the output folder the judge reads.
 

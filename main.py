@@ -1,45 +1,28 @@
-"""Wordless standoff: a robot vacuum faces one stubborn sock.
-
-The picture ships beside this file. The program only copies it to
-where the judge looks, using nothing outside the standard library.
-"""
-
 import os
 import shutil
-from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.png"
-
-
-def candidate_dirs():
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        yield Path(env_dir)
-    yield Path("/output")
-    yield Path.cwd() / "output"
-
-
-def check_source():
-    # Fail loudly rather than hand the judge an empty frame.
-    if not SOURCE.is_file() or SOURCE.stat().st_size == 0:
-        raise SystemExit("entry.png is missing beside main.py")
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "entry.png")
 
 
 def main():
-    check_source()
-    written = []
-    for folder in candidate_dirs():
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.append("/output")
+    targets.append(os.path.join(os.getcwd(), "output"))
+    targets.append(os.path.join(HERE, "output"))
+    written = 0
+    for target in targets:
         try:
-            folder.mkdir(parents=True, exist_ok=True)
-            target = folder / "entry.png"
-            shutil.copyfile(SOURCE, target)
-            written.append(str(target))
+            os.makedirs(target, exist_ok=True)
+            shutil.copyfile(SRC, os.path.join(target, "entry.png"))
+            written += 1
         except OSError:
-            continue
-    if not written:
-        raise SystemExit("no writable output directory found")
-    print("wrote " + ", ".join(written))
+            pass
+    if written == 0:
+        raise SystemExit("could not write entry.png anywhere")
 
 
 if __name__ == "__main__":
